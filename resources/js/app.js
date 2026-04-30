@@ -1,6 +1,7 @@
 import { createApp, h } from 'vue'
 import { createInertiaApp, router } from '@inertiajs/vue3'
 import { applyTheme } from '@/composables/useTheme'
+import ToastContainer from '@/Components/ToastContainer.vue'
 
 const pages = import.meta.glob('./Pages/**/*.vue')
 
@@ -24,7 +25,7 @@ createInertiaApp({
         })
 
         createApp({
-            render: () => h(App, props),
+            render: () => [h(App, props), h(ToastContainer)],
         })
             .use(plugin)
             .mount(el)

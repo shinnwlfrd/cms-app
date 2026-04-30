@@ -20,6 +20,7 @@
  *   remove
  */
 import { ref, watch } from 'vue'
+import FeatureCardsForm from '@/Components/Forms/FeatureCardsForm.vue'
 import HeroForm from '@/Components/Forms/HeroForm.vue'
 import TextForm from '@/Components/Forms/TextForm.vue'
 
@@ -37,6 +38,7 @@ const emit = defineEmits(['update:data', 'move-up', 'move-down', 'remove'])
 // Untuk block dengan field sederhana, GenericBlockForm (inline di bawah) sudah cukup.
 // Gunakan form khusus jika block butuh UI lebih dari input biasa.
 const formComponents = {
+    feature_cards: FeatureCardsForm,
     hero: HeroForm,
     text: TextForm,
 }

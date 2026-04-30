@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePageRequest;
 use App\Http\Requests\UpdatePageRequest;
 use App\Models\Page;
+use App\Models\PageRevision;
 use App\Services\PageService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -72,6 +74,26 @@ class PageController extends Controller
         return redirect()
             ->route('admin.pages.index')
             ->with('success', 'Halaman berhasil dihapus.');
+    }
+
+    /**
+     * Daftar revisi halaman (JSON).
+     */
+    public function revisions(Page $page): JsonResponse
+    {
+        return response()->json([
+            'revisions' => $this->service->listRevisions($page),
+        ]);
+    }
+
+    /**
+     * Rollback halaman ke revisi tertentu.
+     */
+    public function rollback(Page $page, PageRevision $revision): RedirectResponse
+    {
+        $this->service->rollbackRevision($page, $revision);
+
+        return back()->with('success', 'Halaman berhasil dikembalikan ke revisi sebelumnya.');
     }
 
     /**

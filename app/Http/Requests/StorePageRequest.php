@@ -17,13 +17,25 @@ class StorePageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'          => ['required', 'string', 'max:255'],
-            'slug'           => ['nullable', 'string', 'max:255', 'unique:pages,slug'],
-            'layout'         => ['nullable', Rule::in(Page::LAYOUTS)],
-            'status'         => ['nullable', Rule::in(Page::STATUSES)],
-            'content'        => ['nullable', 'array'],
-            'content.*.type' => ['required', 'string'],
-            'content.*.data' => ['required', 'array'],
+            'title' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255', 'unique:pages,slug'],
+            'page_type' => ['nullable', Rule::in(Page::PAGE_TYPES)],
+            'layout' => ['nullable', Rule::in(Page::LAYOUTS)],
+            'status' => ['nullable', Rule::in(Page::STATUSES)],
+            'visibility' => ['nullable', Rule::in(Page::VISIBILITIES)],
+            'visibility_roles' => ['nullable', 'array'],
+            'visibility_roles.*' => ['string', Rule::in(Page::VISIBILITY_ROLES)],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string'],
+            'meta_keywords' => ['nullable', 'string'],
+            'open_graph' => ['nullable', 'array'],
+            'background_color' => ['nullable', 'string', 'max:20'],
+            'published_at' => ['nullable', 'date'],
+            'builder_sections' => ['nullable', 'array'],
+            'data_schema' => ['nullable', 'array'],
+            'data_entries' => ['nullable', 'array'],
+            'data_query' => ['nullable', 'array'],
+            'content' => ['nullable', 'array'],
         ];
     }
 
@@ -31,11 +43,9 @@ class StorePageRequest extends FormRequest
     {
         return [
             'title.required' => 'Judul halaman wajib diisi.',
-            'slug.unique'    => 'Slug sudah digunakan halaman lain.',
-            'layout.in'      => 'Layout halaman tidak valid.',
-            'status.in'      => 'Status harus draft atau published.',
-            'content.*.type.required' => 'Setiap block harus memiliki type.',
-            'content.*.data.required' => 'Setiap block harus memiliki data.',
+            'slug.unique' => 'Slug sudah digunakan halaman lain.',
+            'layout.in' => 'Layout halaman tidak valid.',
+            'status.in' => 'Status harus draft atau published.',
         ];
     }
 }

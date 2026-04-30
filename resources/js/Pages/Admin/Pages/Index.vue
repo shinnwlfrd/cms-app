@@ -1,9 +1,14 @@
 <script setup>
-import { Link, router } from '@inertiajs/vue3'
+import { computed } from 'vue'
+import { Link, router, usePage } from '@inertiajs/vue3'
+import AdminSidebarLayout from '@/Components/Layouts/AdminSidebarLayout.vue'
 
 defineProps({
     pages: Object,
 })
+
+const page = usePage()
+const canCreatePages = computed(() => page.props.auth?.user?.role !== 'editor')
 
 function destroyPage(id) {
     if (window.confirm('Hapus halaman ini?')) {
@@ -12,23 +17,42 @@ function destroyPage(id) {
 }
 
 function statusLabel(status) {
-    return status === 'published' ? 'Published' : 'Draft'
+    return status === 'published' ? 'Dipublikasikan' : 'Draft'
+}
+
+function pageTypeLabel(pageType) {
+    return pageType === 'data' ? 'Data Page' : 'Builder Page'
+}
+
+function visibilityLabel(visibility) {
+    if (visibility === 'private') {
+        return 'Private'
+    }
+
+    if (visibility === 'role-based') {
+        return 'Role-Based'
+    }
+
+    return 'Public'
+}
+
+function formatUpdatedAt(value) {
+    if (!value) {
+        return '-'
+    }
+
+    return new Intl.DateTimeFormat('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+    }).format(new Date(value))
 }
 </script>
 
 <template>
-    <div class="admin-shell">
-        <header class="admin-header">
-            <div>
-                <p class="admin-header__eyebrow">CMS Admin</p>
-                <h1>Pages</h1>
-            </div>
-
-            <div class="admin-header__actions">
-                <Link class="button button--ghost" href="/admin/theme">Theme Settings</Link>
-                <Link class="button button--primary" href="/admin/pages/create">+ New Page</Link>
-            </div>
-        </header>
+    <AdminSidebarLayout title="Halaman" eyebrow="Admin CMS">
+        <template #header-actions>
+            <Link v-if="canCreatePages" class="button button--primary" href="/admin/pages/create">+ Halaman Baru</Link>
+        </template>
 
         <div v-if="$page.props.flash?.success" class="flash flash--success">
             {{ $page.props.flash.success }}
@@ -38,11 +62,13 @@ function statusLabel(status) {
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Title</th>
+                        <th>Judul</th>
                         <th>Slug</th>
                         <th>Status</th>
-                        <th>Updated</th>
-                        <th class="table__actions">Actions</th>
+                        <th>Tipe</th>
+                        <th>Visibilitas</th>
+                        <th>Diperbarui</th>
+                        <th class="table__actions">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -54,17 +80,27 @@ function statusLabel(status) {
                                 {{ statusLabel(page.status) }}
                             </span>
                         </td>
-                        <td>{{ page.updated_at }}</td>
+                        <td>
+                            <span class="status-pill" :class="`status-pill--${page.page_type}`">
+                                {{ pageTypeLabel(page.page_type) }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-pill" :class="`status-pill--${page.visibility}`">
+                                {{ visibilityLabel(page.visibility) }}
+                            </span>
+                        </td>
+                        <td>{{ formatUpdatedAt(page.updated_at) }}</td>
                         <td class="table__actions">
                             <div class="table__action-group">
-                                <Link class="button button--ghost" :href="`/page/${page.slug}`">View</Link>
+                                <Link v-if="page.status === 'published'" class="button button--ghost" :href="`/page/${page.slug}`">Lihat</Link>
                                 <Link class="button button--ghost" :href="`/admin/pages/${page.id}/edit`">Edit</Link>
-                                <button class="button button--ghost-danger" type="button" @click="destroyPage(page.id)">Delete</button>
+                                <button class="button button--ghost-danger" type="button" @click="destroyPage(page.id)">Hapus</button>
                             </div>
                         </td>
                     </tr>
                     <tr v-if="pages.data.length === 0">
-                        <td colspan="5" class="table__empty">Belum ada halaman.</td>
+                        <td colspan="7" class="table__empty">Belum ada halaman.</td>
                     </tr>
                 </tbody>
             </table>
@@ -82,5 +118,5 @@ function statusLabel(status) {
                 <span v-else class="pagination__link pagination__link--disabled" v-html="link.label" />
             </template>
         </nav>
-    </div>
+    </AdminSidebarLayout>
 </template>

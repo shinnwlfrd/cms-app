@@ -56,10 +56,34 @@ function addBlock() {
     const schema = props.schemas.find(s => s.type === selectedType.value)
     if (! schema) return
 
+    if (selectedType.value === 'feature_cards') {
+        update([
+            ...blocks(),
+            {
+                type: selectedType.value,
+                data: {
+                    section_title: '',
+                    layout_mode: 'grid',
+                    grid_columns: '3',
+                    cards: [
+                        { title: 'Card 1', body: '', x: '0', y: '0', padding: '20', margin: '0', width: '288', height: '220', background_color: '#ffffff' },
+                        { title: 'Card 2', body: '', x: '34', y: '0', padding: '20', margin: '0', width: '288', height: '220', background_color: '#ffffff' },
+                        { title: 'Card 3', body: '', x: '68', y: '0', padding: '20', margin: '0', width: '288', height: '220', background_color: '#ffffff' },
+                    ],
+                },
+            },
+        ])
+        return
+    }
+
     // Inisialisasi data block dengan nilai kosong untuk setiap field di schema
     const emptyData = Object.fromEntries(schema.fields.map((field) => [
         field.name,
-        field.type === 'select' ? (field.options?.[0] ?? '') : '',
+        field.type === 'select'
+            ? (field.options?.[0] ?? '')
+            : field.type === 'array'
+                ? []
+                : '',
     ]))
 
     update([...blocks(), { type: selectedType.value, data: emptyData }])

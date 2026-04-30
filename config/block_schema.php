@@ -122,7 +122,7 @@ return [
     ],
 
     'feature_cards' => [
-        'label' => 'Feature Cards',
+        'label' => 'Kartu Fitur',
         'fields' => [
             [
                 'name'     => 'section_title',
@@ -131,39 +131,23 @@ return [
                 'required' => true,
             ],
             [
-                'name'     => 'card_one_title',
-                'type'     => 'text',
-                'label'    => 'Card 1 Title',
+                'name'     => 'layout_mode',
+                'type'     => 'select',
+                'label'    => 'Mode Penempatan',
                 'required' => true,
+                'options'  => ['grid', 'coordinates'],
             ],
             [
-                'name'     => 'card_one_body',
-                'type'     => 'textarea',
-                'label'    => 'Card 1 Body',
-                'required' => true,
+                'name'     => 'grid_columns',
+                'type'     => 'select',
+                'label'    => 'Kolom Grid',
+                'required' => false,
+                'options'  => ['2', '3', '4'],
             ],
             [
-                'name'     => 'card_two_title',
-                'type'     => 'text',
-                'label'    => 'Card 2 Title',
-                'required' => true,
-            ],
-            [
-                'name'     => 'card_two_body',
-                'type'     => 'textarea',
-                'label'    => 'Card 2 Body',
-                'required' => true,
-            ],
-            [
-                'name'     => 'card_three_title',
-                'type'     => 'text',
-                'label'    => 'Card 3 Title',
-                'required' => true,
-            ],
-            [
-                'name'     => 'card_three_body',
-                'type'     => 'textarea',
-                'label'    => 'Card 3 Body',
+                'name'     => 'cards',
+                'type'     => 'array',
+                'label'    => 'Daftar Card',
                 'required' => true,
             ],
         ],
